@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "语音控制浏览器",
+  "version": "1.0.0",
+  "description": "通过自然语言指令控制浏览器操作，支持标签管理、媒体控制和网页导航",
+  "author": "",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "offscreen",
+    "notifications",
+    "tabs",
+    "tabCapture"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.png"
+    },
+    "default_title": "语音控制浏览器"
+  },
+  
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  
+  "icons": {
+    "128": "icon.png"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["sounds/feedback.mp3", "sounds/error.mp3", "sounds/success.mp3"],
+      "matches": ["<all_urls>"],
+      "use_dynamic_url": true
+    }
+  ],
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; media-src 'self'"
+  },
+  
+  "minimum_chrome_version": "92.0.0.0",
+  
+  "offline_enabled": false
+}
